@@ -35,35 +35,18 @@ def esc(s): return html.escape(s,quote=True)
 def plain(s): return re.sub(r'\s+',' ',html.unescape(re.sub(r'<[^>]*>',' ',s))).strip()
 def relative(path, target):
     return posixpath.relpath(target, posixpath.dirname(path) or '.')
-def wrap(path,title,content,anchors=(),lesson=False):
-    rel=lambda p:relative(path,p)
-    nav=[('index.html','课 程'),('Assignment/index.html','作 业'),('Project/index.html','项 目'),('Tutorials/index.html','实 操')]
-    chapter=''.join(f'<li><a href="#{esc(key)}">{esc(label)}</a></li>' for key,label in anchors)
-    lessons=''.join(f'<li><a href="{rel(f"Lecture/{num}/index.html")}">{num} · {esc(label)}</a></li>' for num,_,label,_ in WEEKS)
-    fallback=f'<noscript><details><summary>课程导航</summary><ol>{lessons}</ol></details></noscript>'
-    return f"""<!doctype html>
-<html lang="zh-CN" data-root="{rel('index.html')}" data-lesson="{int(lesson)}"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="CityUHK CS5494 生成式 AI 入门学习教材">
-<meta name="color-scheme" content="light dark"><title>{esc(title)} · CS5494</title>
-<link rel="stylesheet" href="{rel('assets/textbook.css')}"><link rel="stylesheet" href="{rel('assets/site.css')}">
-<script src="{rel('assets/search.js')}" defer></script><script src="{rel('assets/app.js')}" defer></script>
-</head><body><a class="skip-link" href="#main">跳到正文</a>
-<header class="sitebar"><a class="brand" href="{rel('index.html')}">CS<span>5494</span></a>
-<nav aria-label="站点入口">{''.join(f'<a href="{rel(p)}">{s}</a>' for p,s in nav)}</nav>
-<div class="controls"><button type="button" data-show="toc">目录</button><button type="button" data-show="search">搜索</button><button type="button" id="theme" aria-label="切换深浅主题">主题</button></div>
-</header>
-<dialog id="toc" aria-labelledby="toc-heading"><div class="dialog-top"><h2 id="toc-heading">阅读目录</h2><button data-close type="button">关闭</button></div>
-{'<h3>本页</h3><ol>'+chapter+'</ol>' if chapter else ''}<h3>课程</h3><ol>{lessons}</ol></dialog>
-<dialog id="search" aria-labelledby="search-heading"><div class="dialog-top"><h2 id="search-heading">全文搜索</h2><button data-close type="button">关闭</button></div>
-<label for="query">搜索概念、英文术语或缩写</label><input id="query" type="search" autocomplete="off" placeholder="例如：KV cache、ELBO、对比学习">
-<p id="search-status" role="status">输入后开始搜索</p><ol id="results"></ol></dialog>
-{fallback}
-<main id="main" class="reading{' lesson-content' if lesson else ''}"><p class="badge">CITYUHK · TOPICS IN GENERATIVE AI</p><h1 id="page-title">{esc(title)}</h1>
-{'<aside class="progress"><progress id="progress" value="0" max="100" aria-label="阅读进度"></progress><span id="progress-label">0%</span><button id="resume" hidden>继续上次位置</button></aside>' if lesson else ''}
-{content}
-</main><footer><a href="{rel('index.html')}">课程首页</a> · <a href="{CANVAS}">CityUHK Canvas</a> · <a href="{REPO}">GitHub</a></footer>
-</body></html>"""
+def wrap(path,title,content='',lesson=False):
+    # Intermediate output is passed directly to the common static compiler.
+    # The homepage directory and allowed files come from scripts/study/catalog.json.
+    if path == 'index.html':
+        return f'<!doctype html><title>{esc(title)} · CS5494</title>'
+    # The original Stanford personal page now leads to a generic error page.
+    content=content.replace('https://stanford.edu/~rqi/pointnet/', 'https://charlesrqi.com/pointnet/')
+    body = f'<h1 id="page-title">{esc(title)}</h1>' + content
+    if lesson:
+        body = '<div class="lesson-content">' + body + '</div>'
+    return f'<!doctype html><title>{esc(title)} · CS5494</title><!--study:content-->{body}<!--/study:content-->'
+
 def clean(body, source_path, mapping, path,audit):
     if 'Lecture1' in source_path.parts:
         body, count = re.subn(
@@ -136,7 +119,7 @@ def build(course):
         groups.append((number,label,desc,compiled))
     for number,label,desc,compiled in groups:
         series=''.join(f'<li><a href="{{}}">{esc(title)}</a></li>' for _,_,title,_ in compiled)
-        for position,(path,f,title,body) in enumerate(compiled):
+        for path,f,title,body in compiled:
             body=clean(body,f,mapping,path,audit)
             body, displaced = lesson_prose(path,body)
             body, reference, count = extract(path,body,displaced)
@@ -145,9 +128,6 @@ def build(course):
                 reference=reference.removesuffix('</section>')+'<details><summary>课件对应的例证与说明</summary>'+''.join(explanatory_sources)+'</details></section>'
             references.append(reference.replace('{title}',esc(title)))
             audit['relocated_attributions']=audit.get('relocated_attributions',0)+count
-            anchors=[]
-            for h in HEADING.finditer(body):
-                key=h[2];term=plain(h[3]);anchors.append((key,term))
             for (h,next_h) in zip(list(HEADING.finditer(body)),list(HEADING.finditer(body))[1:]+[None]):
                 aliases=re.search(r'data-aliases="([^"]*)"',h[0])
                 index.append({'title':plain(h[3]),'url':path+'#'+h[2],'group':f'Lecture {number}',
@@ -155,52 +135,29 @@ def build(course):
                               'text':plain(body[h.end():next_h.start() if next_h else len(body)])})
             cards=series.format(*(relative(path,p) for p,*_ in compiled))
             nav=f'<details class="chapters"><summary>Lecture {number} · 本讲章节</summary><ol>{cards}</ol></details>' if len(compiled)>1 else ''
-            neighbors=[]
-            for off,label2 in ((-1,'上一章'),(1,'下一章')):
-                at=position+off
-                if 0<=at<len(compiled):
-                    p,_,t,_=compiled[at]
-                    neighbors.append(f'<a href="{relative(path,p)}">{label2}：{esc(t)}</a>')
-            foot=f'<nav class="sequence" aria-label="相邻章节">{"".join(neighbors)}</nav>'
             intro=f'<p class="intro">{esc(desc)}</p>'
-            write(path,wrap(path,title,intro+nav+'<article class="textbook-body">'+body+'</article>'+foot,anchors,True))
+            write(path,wrap(path,title,intro+nav+'<article class="textbook-body">'+body+'</article>',lesson=True))
             audit['retained_pages']+=1
-    cards=''.join(f'<li><a href="Lecture/{num}/index.html"><span>LECTURE {num}</span><strong>{esc(title)}</strong><small>{esc(desc)}</small></a></li>' for num,_,title,desc in WEEKS)
-    home=f'''<p class="intro">先学概率分布如何描述多种合理结果，再学自回归、GAN、VAE、扩散和多模态模型怎样生成样本。每讲有完整算例和自查问题。</p>
-<div class="home-links"><a href="Assignment/index.html">Assignment · 作业</a><a href="Project/index.html">Project · 项目</a><a href="Tutorials/index.html">Tutorials · 实操</a></div>
-<h2 id="resources">课程资源与复习</h2>
-<ul><li><a href="Tutorials/index.html#exam-review">样卷复习</a> · 按题型回到相关讲次，练习怎样把条件概率合成一个结果。</li>
-<li><a href="Project/index.html#paper-presentation">第 11–13 周小组论文展示</a> · 查看讲解时长和问答安排，练习怎样用论文里的结果支持一句结论。</li>
-<li><a href="Project/index.html#qlora-presentation">课程作品：QLoRA 论文讲解</a> · 看原演讲，再用两个小算例理解低秩适配和 4-bit 量化。</li></ul>
-<h2 id="course-materials">课件下载</h2>
-<p>下载各讲课件。<a href="Assignment/index.html#assignment-1">作业题面</a>、<a href="Project/index.html#paper-presentation">项目说明</a>和<a href="Tutorials/index.html">实操资料</a>在对应目录。</p>
-<ul><li><a href="Lecture/materials/course-introduction.pdf">课程导读（联系方式页未公开）（PDF）</a></li><li><a href="Lecture/materials/lecture-01.pdf">第 1 讲 · Perception and Generation（PDF）</a></li><li><a href="Lecture/materials/lecture-02.pdf">第 2 讲 · Probability Distributions（PDF）</a></li><li><a href="Lecture/materials/lecture-03.pdf">第 3 讲 · Autoregressive Models（PDF）</a></li><li><a href="Lecture/materials/lecture-04.pdf">第 4 讲 · Large Language Model Foundations（PDF）</a></li><li><a href="Lecture/materials/lecture-05.pdf">第 5 讲 · Generative Adversarial Networks（PDF）</a></li><li><a href="Lecture/materials/lecture-06.pdf">第 6 讲 · Variational Autoencoders（PDF）</a></li><li><a href="Lecture/materials/lecture-07.pdf">第 7 讲 · Diffusion Models（移除访问权限不明的链接页）（PDF）</a></li><li><a href="Lecture/materials/lecture-08-09.pdf">第 8–9 讲 · 3D Vision and AI Agents（PDF）</a></li><li><a href="Lecture/materials/lecture-10.pdf">第 10 讲 · VLM &amp; VLA（PDF）</a></li></ul>
-<h2 id="lectures">按讲阅读</h2><p>第 8、9 讲合读；第 11–13 周是小组论文展示。</p>
-<ul class="lecture-cards">{cards}</ul>
-<h2 id="references">References（参考资料）</h2><p><a href="References/index.html">按讲查找原始课件、论文和资料说明</a>。</p>'''
-    write('index.html',wrap('index.html','生成式人工智能学习手册',home,[('resources','课程资源与复习'),('course-materials','课件下载'),('lectures','按讲阅读'),('references','参考资料')]))
+    write('index.html',wrap('index.html','生成式人工智能学习手册'))
     for section in ['Assignment','Project','Tutorials']:
         config=json.loads((ROOT/section/'page.json').read_text())
         path = f'{section}/index.html'
         body = config['body']
-        anchors = []
         index.append(dict(title=config['title'],url=path,group='课程资源',text=plain(body)))
         for guide in config.get('sections', []):
             anchor, title = guide['id'], guide['title']
             paragraphs = '\n'.join(guide['html'])
-            anchors.append((anchor, title))
             body += f'\n<h2 id="{esc(anchor)}">{esc(title)}</h2>\n{paragraphs}'
             index.append(dict(title=title, url=f'{path}#{anchor}', group='课程资源',
                               aliases=guide.get('aliases', ''), text=plain(paragraphs)))
         body, reference, count = extract(path,body)
         if count: references.append(reference.replace('{title}',esc(config['title'])))
-        write(path, wrap(path, config['title'], body, anchors))
+        write(path, wrap(path, config['title'], body))
     reference_intro=f'''<p class="intro">按章节查课件页码、阅读来源和必要的资料说明。</p>
     <p><a href="../index.html#course-materials">下载获准分享的课件</a> · <a href="{CANVAS}/files">Canvas 原资料</a>（需学校账号）。课件版权由原权利人保留；共享副本去除了部分个人联系方式与访问链接。</p>'''
     # Each chapter starts as a heading with its own stable collection of links and citation notes.
     refs=''.join(references)
-    ref_anchors=[(h[2],plain(h[3])) for h in HEADING.finditer(refs)]
-    write('References/index.html',wrap('References/index.html','References（参考资料）',reference_intro+refs,ref_anchors))
+    write('References/index.html',wrap('References/index.html','References（参考资料）',reference_intro+refs))
     index.append(dict(title='References（参考资料）',url='References/index.html',group='课程资源',text='课件 论文 参考来源 阅读范围'))
     (ROOT/'assets/search.js').write_text('window.CS5494_SEARCH = '+json.dumps(index,ensure_ascii=False)+';\n')
     print(json.dumps(audit,ensure_ascii=False,indent=2))

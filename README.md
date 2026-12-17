@@ -25,3 +25,9 @@ python3 scripts/stage_site.py /tmp/cs5494-handbook
 ```
 
 `scripts/assemble.py --course <课程材料目录>` 可从本地学习教材重新生成，最后须复查权利范围和隐私信息。GitHub Pages 每次构建只同步网页、已筛选的讲次、作业、项目、实操目录与站点资源。
+
+## 学习平台与维护
+
+[课程总览](https://yqia03.github.io/CityUHK-MScAI-Coursework/zh.html) · [共享模板仓库](https://github.com/yqia03/CityUHK-MScAI-Coursework)
+
+日常排版可运行 `python3 -B scripts/unify_ui.py`。发布前继续检查 `materials.json` 及已有脱敏规则。合并讲与各子章节共用原来的访问路径。公共模板与课程元数据的同步方法见总览仓库的 `platform/README.md`。

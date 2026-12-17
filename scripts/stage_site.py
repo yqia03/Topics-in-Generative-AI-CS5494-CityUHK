@@ -9,6 +9,13 @@ if OUT == ROOT or OUT in ROOT.parents or ROOT in OUT.parents:
     raise SystemExit('Use an output directory outside the repository.')
 OUT.mkdir(parents=True,exist_ok=True)
 shutil.copyfile(ROOT/'index.html',OUT/'index.html')
+# Exact first-party UI assets. The separate materials allowlist below is unchanged.
+for relative in ('visual/index.html','assets/favicon.svg'):
+    item=ROOT/relative
+    if item.is_symlink() or item.parent.is_symlink() or not item.resolve().is_relative_to(ROOT):
+        raise SystemExit('Invalid site asset path.')
+    (OUT/relative).parent.mkdir(exist_ok=True)
+    shutil.copyfile(item,OUT/relative)
 for folder,exts in {
     'Lecture':{'.html'},'Assignment':{'.html'},'Project':{'.html'},'Tutorials':{'.html'},'References':{'.html'},
     'assets':{'.css','.js'},
