@@ -67,3 +67,41 @@
     panel.close();
   },true);
 })();
+
+// CityUHK coursework navigation. Keep the handbook usable without the portfolio.
+;(() => {
+  const header = document.querySelector('.site-header, .sitebar, .book-bar, .u-header');
+  if (!header || document.querySelector('.ai-nav')) return;
+  const course = '5494';
+  const nav = document.createElement('nav');
+  nav.className = 'ai-nav';
+  nav.setAttribute('aria-label', 'CityUHK 课程切换');
+  nav.innerHTML = `
+    <a class="ai-overview" href="https://yqia03.github.io/CityUHK-AI-Coursework/zh.html"><svg aria-hidden="true" width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round"><path d="m2 11 14-7 14 7-14 7z" fill="currentColor"/><path d="m2 16 14 7 14-7M2 21l14 7 14-7"/></svg><span>课程总览</span></a>
+    <a href="https://yqia03.github.io/Intelligent_Systems-learning-notes-and-files-CityUHK-cs5486/" aria-label="CS5486 智能系统"><span class="ai-number">5486</span><span class="ai-label">智能系统</span></a>
+    <a href="https://yqia03.github.io/Machine_Learning-learning-notes-and-files-CityUHK-cs5489/" aria-label="CS5489 机器学习"><span class="ai-number">5489</span><span class="ai-label">机器学习</span></a>
+    <a href="https://yqia03.github.io/Topics-in-Generative-AI-learning-notes-and-files-CityUHK-cs5494/" aria-label="CS5494 生成式 AI" aria-current="true"><span class="ai-number">5494</span><span class="ai-label">生成式 AI</span></a>
+    <a href="https://yqia03.github.io/Explainable_AI-learning-notes-and-files-CityUHK-cs5495/" aria-label="CS5495 可解释 AI"><span class="ai-number">5495</span><span class="ai-label">可解释 AI</span></a>
+    <a href="https://yqia03.github.io/AI-Oracles-for-Multiagent-Eco-Systems-cs6480-learning-notes/" aria-label="CS6480 多智能体"><span class="ai-number">6480</span><span class="ai-label">多智能体</span></a>
+  `;
+  header.before(nav);
+
+  const hero = document.querySelector('.site-hero, .u-home .u-hero');
+  if (!hero) return;
+  document.body.classList.add('ai-cover');
+  hero.classList.add('ai-hero');
+  const title = hero.querySelector('h1');
+  title.textContent = '生成式人工智能';
+  hero.querySelector('.u-kicker, .site-eyebrow').textContent = 'CS' + course + '  /  Topics in Generative AI';
+  const feature = document.createElement('div');
+  feature.className = 'ai-feature';
+  feature.innerHTML = `
+    <a href="https://yqia03.github.io/qlora-paper-presentation/">
+      <span>观看讲解 ↗</span>
+      <strong>动画讲解 QLoRA</strong>
+      <small>通过动画展示低秩适配器如何配合 4-bit 量化权重进行微调，配有中英文同步字幕。</small>
+    </a>
+    <a href="https://github.com/yqia03/Topics-in-Generative-AI-learning-notes-and-files-CityUHK-cs5494">课程仓库 ↗</a>
+  `;
+  hero.append(feature);
+})();
