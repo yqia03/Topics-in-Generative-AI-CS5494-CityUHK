@@ -3,12 +3,12 @@
   "hub": "CityUHK-MScAI-Coursework",
   "courses": {
     "cs5486": {
-      "slug": "Intelligent_Systems-learning-notes-and-files-CityUHK-cs5486",
+      "slug": "Intelligent-Systems-CS5486-CityUHK",
       "short": "智能系统",
       "shortEn": "Systems"
     },
     "cs5489": {
-      "slug": "Machine_Learning-learning-notes-and-files-CityUHK-cs5489",
+      "slug": "Machine-Learning-CS5489-CityUHK",
       "short": "机器学习",
       "shortEn": "ML"
     },
@@ -34,7 +34,7 @@
       "materials": "References/index.html",
       "refs": "References/index.html",
       "unit": "讲",
-      "slug": "Topics-in-Generative-AI-learning-notes-and-files-CityUHK-cs5494",
+      "slug": "Topics-in-Generative-AI-CS5494-CityUHK",
       "zhTopics": "语言模型、扩散模型、参数高效微调",
       "zhCaption": "通过动画展示低秩适配器如何配合 4-bit 量化权重进行微调，配有中英文同步字幕。",
       "enTopics": "Language models, diffusion, parameter-efficient fine-tuning",
@@ -46,7 +46,7 @@
           "title": "感知与生成",
           "en": "Perception and Generation",
           "summary": "从任务需要的输出出发，区分判别、生成和神经网络表示。",
-          "material": "Lecture/materials/lecture-01.pdf",
+          "material": "Lecture/01/lecture-01-slides.pdf",
           "parts": []
         },
         {
@@ -55,7 +55,7 @@
           "title": "概率分布基础",
           "en": "Probability Distributions",
           "summary": "从离散与连续变量到 Gaussian、分解和条件概率。",
-          "material": "Lecture/materials/lecture-02.pdf",
+          "material": "Lecture/02/lecture-02-slides.pdf",
           "parts": []
         },
         {
@@ -64,7 +64,7 @@
           "title": "自回归模型",
           "en": "Autoregressive Models",
           "summary": "从联合概率的链式分解走到逐步采样。",
-          "material": "Lecture/materials/lecture-03.pdf",
+          "material": "Lecture/03/lecture-03-slides.pdf",
           "parts": []
         },
         {
@@ -73,7 +73,7 @@
           "title": "大语言模型基础",
           "en": "Large Language Model Foundations",
           "summary": "词元、注意力、解码与 KV cache。",
-          "material": "Lecture/materials/lecture-04.pdf",
+          "material": "Lecture/04/lecture-04-slides.pdf",
           "parts": []
         },
         {
@@ -82,7 +82,7 @@
           "title": "生成对抗网络",
           "en": "Generative Adversarial Networks",
           "summary": "看清 GAN 损失、梯度流与训练变体。",
-          "material": "Lecture/materials/lecture-05.pdf",
+          "material": "Lecture/05/lecture-05-slides.pdf",
           "parts": [
             {
               "url": "Lecture/05/chapters/02-gan.html",
@@ -104,7 +104,7 @@
           "title": "变分自编码器",
           "en": "Variational Autoencoders",
           "summary": "从潜变量、重建和先验走到 ELBO。",
-          "material": "Lecture/materials/lecture-06.pdf",
+          "material": "Lecture/06/lecture-06-slides.pdf",
           "parts": [
             {
               "url": "Lecture/06/chapters/02-latent.html",
@@ -130,7 +130,7 @@
           "title": "扩散模型",
           "en": "Diffusion Models",
           "summary": "从加噪、去噪训练到潜空间扩散。",
-          "material": "Lecture/materials/lecture-07.pdf",
+          "material": "Lecture/07/lecture-07-slides.pdf",
           "parts": [
             {
               "url": "Lecture/07/chapters/02-forward.html",
@@ -152,7 +152,7 @@
           "title": "三维视觉与智能体",
           "en": "3D Vision and AI Agents",
           "summary": "比较三维表示、渲染及智能体的记忆、工具与控制循环。",
-          "material": "Lecture/materials/lecture-08-09.pdf",
+          "material": "Lecture/08-09/lecture-08-09-slides.pdf",
           "parts": [
             {
               "url": "Lecture/08-09/chapters/02-neural-3d.html",
@@ -178,7 +178,7 @@
           "title": "大型基础模型",
           "en": "Large Foundation Models: VLM & VLA",
           "summary": "从图文对比匹配到视觉问答、分割与机器人动作。",
-          "material": "Lecture/materials/lecture-10.pdf",
+          "material": "Lecture/10/lecture-10-slides.pdf",
           "parts": [
             {
               "url": "Lecture/10/chapters/02-vision-language.html",
@@ -220,52 +220,52 @@
         "materials": [
           [
             "课程导读（联系方式页未公开）",
-            "Lecture/materials/course-introduction.pdf",
+            "Lecture/00/course-introduction.pdf",
             "PDF"
           ],
           [
             "第 1 讲 · Perception and Generation",
-            "Lecture/materials/lecture-01.pdf",
+            "Lecture/01/lecture-01-slides.pdf",
             "PDF"
           ],
           [
             "第 2 讲 · Probability Distributions",
-            "Lecture/materials/lecture-02.pdf",
+            "Lecture/02/lecture-02-slides.pdf",
             "PDF"
           ],
           [
             "第 3 讲 · Autoregressive Models",
-            "Lecture/materials/lecture-03.pdf",
+            "Lecture/03/lecture-03-slides.pdf",
             "PDF"
           ],
           [
             "第 4 讲 · Large Language Model Foundations",
-            "Lecture/materials/lecture-04.pdf",
+            "Lecture/04/lecture-04-slides.pdf",
             "PDF"
           ],
           [
             "第 5 讲 · Generative Adversarial Networks",
-            "Lecture/materials/lecture-05.pdf",
+            "Lecture/05/lecture-05-slides.pdf",
             "PDF"
           ],
           [
             "第 6 讲 · Variational Autoencoders",
-            "Lecture/materials/lecture-06.pdf",
+            "Lecture/06/lecture-06-slides.pdf",
             "PDF"
           ],
           [
             "第 7 讲 · Diffusion Models（移除访问权限不明的链接页）",
-            "Lecture/materials/lecture-07.pdf",
+            "Lecture/07/lecture-07-slides.pdf",
             "PDF"
           ],
           [
             "第 8–9 讲 · 3D Vision and AI Agents",
-            "Lecture/materials/lecture-08-09.pdf",
+            "Lecture/08-09/lecture-08-09-slides.pdf",
             "PDF"
           ],
           [
             "第 10 讲 · VLM & VLA",
-            "Lecture/materials/lecture-10.pdf",
+            "Lecture/10/lecture-10-slides.pdf",
             "PDF"
           ]
         ],
@@ -277,7 +277,7 @@
           ],
           [
             "样卷原题",
-            "Tutorials/materials/sample-exam.pdf",
+            "Review/Final/sample-exam.pdf",
             "PDF"
           ]
         ]
@@ -347,12 +347,12 @@
       ]
     },
     "cs5495": {
-      "slug": "Explainable_AI-learning-notes-and-files-CityUHK-cs5495",
+      "slug": "Explainable-AI-CS5495-CityUHK",
       "short": "可解释 AI",
       "shortEn": "XAI"
     },
     "cs6480": {
-      "slug": "AI-Oracles-for-Multiagent-Eco-Systems-cs6480-learning-notes",
+      "slug": "AI-Oracles-for-Multiagent-Economic-Systems-CS6480-CityUHK",
       "short": "多智能体",
       "shortEn": "Multiagent AI"
     }

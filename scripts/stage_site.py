@@ -1,6 +1,8 @@
 """Publish the public handbook and explicitly allowed course materials."""
 from pathlib import Path
 import json
+import re
+import hashlib
 import shutil
 import sys
 ROOT=Path(__file__).resolve().parents[1]
@@ -28,15 +30,20 @@ for folder,exts in {
         target.parent.mkdir(parents=True,exist_ok=True)
         shutil.copyfile(source,target)
 allowed = json.loads((ROOT/'materials.json').read_text())
+digests = json.loads((ROOT/'scripts/material-digests.json').read_text())
+if set(digests) != set(allowed):
+    raise SystemExit('Material allowlist and reviewed digests differ.')
 if len(set(allowed)) != len(allowed):
     raise SystemExit('Duplicate material in published allowlist.')
 for relative in allowed:
     source=ROOT/relative
     parts=Path(relative).parts
-    if (len(parts)!=3 or parts[0] not in {'Lecture','Assignment','Project','Tutorials'} or
-        parts[1]!='materials' or source.suffix!='.pdf' or
+    if (len(parts)!=3 or parts[0] not in {'Lecture','Assignment','Project','Tutorials','Review'} or
+        not (re.fullmatch(r'\d{2}(?:-\d{2})?',parts[1]) if parts[0]!='Review' else parts[1]=='Final') or
+        not re.fullmatch(r'[a-z0-9-]+\.pdf', parts[2]) or source.resolve()!=source or
         not source.resolve().is_relative_to(ROOT/parts[0]) or source.is_symlink() or
-        not source.is_file() or not source.read_bytes().startswith(b'%PDF-')):
+        not source.is_file() or not source.read_bytes().startswith(b'%PDF-') or
+        hashlib.sha256(source.read_bytes()).hexdigest()!=digests[relative]):
         raise SystemExit(f'Invalid public material: {relative}')
     target=OUT/relative
     target.parent.mkdir(parents=True,exist_ok=True)

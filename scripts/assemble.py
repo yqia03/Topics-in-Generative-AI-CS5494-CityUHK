@@ -7,7 +7,7 @@ from pathlib import Path
 from urllib.parse import unquote, urlsplit
 ROOT=Path(__file__).resolve().parents[1]
 CANVAS='https://canvas.cityu.edu.hk/courses/70599'
-REPO='https://github.com/yqia03/Topics-in-Generative-AI-learning-notes-and-files-CityUHK-cs5494'
+REPO='https://github.com/yqia03/Topics-in-Generative-AI-CS5494-CityUHK'
 WEEKS=[
  ('01','Lecture1','Perception and Generation（感知与生成）','从任务需要的输出出发，区分判别、生成和神经网络表示。'),
  ('02','Lecture2','Probability Distributions（概率分布基础）','从离散与连续变量到 Gaussian、分解和条件概率。'),

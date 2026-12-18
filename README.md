@@ -1,33 +1,52 @@
 # CS5494 · Topics in Generative AI
 
-CityUHK CS5494 的中文入门学习笔记。第一次读可以从感知与生成开始，依次学习概率分布、自回归、语言模型、GAN、VAE、扩散、三维视觉、智能体与多模态基础模型。
+**生成式人工智能**　·　City University of Hong Kong　·　MSc Artificial Intelligence
 
-[在线阅读](https://yqia03.github.io/Topics-in-Generative-AI-learning-notes-and-files-CityUHK-cs5494/) · [CityUHK Canvas](https://canvas.cityu.edu.hk/courses/70599)
+**[Read online · 在线学习](https://yqia03.github.io/Topics-in-Generative-AI-CS5494-CityUHK/)**　·　[Sample exam · 样卷](https://yqia03.github.io/Topics-in-Generative-AI-CS5494-CityUHK/Tutorials/index.html#exam-review)　·　[Paper talk · 论文讲解](https://yqia03.github.io/qlora-paper-presentation/)
 
-Canvas Files 的讲次课件覆盖第 1–10 讲。手册合并展示第 8、9 讲。第 11–13 周安排小组论文展示。[样卷复习](https://yqia03.github.io/Topics-in-Generative-AI-learning-notes-and-files-CityUHK-cs5494/Tutorials/index.html#exam-review) · [第 11–13 周展示指南](https://yqia03.github.io/Topics-in-Generative-AI-learning-notes-and-files-CityUHK-cs5494/Project/index.html#paper-presentation)
+Start with probability and progress through autoregressive models, GANs, VAEs, diffusion and multimodal agents. Lectures 08 and 09 share one chapter.
 
-| 目录 | 内容 |
-|---|---|
-| [Lecture](Lecture/) | Lecture 1–10，8–9 合讲。保留既有笔记并新增 Lecture 10，主要讲图文对比、视觉问答、分割和机器人基础模型。 |
-| [Assignment](Assignment/) | 获准分享的 Assignment 1 题面、官方入口与提交前自查，不公开答案。 |
-| [Project](Project/) | 期末实验项目及小组论文展示说明、公开作品与可复现实验检查点。 |
-| [Tutorials](Tutorials/) | KV cache、GAN、AE/VAE、潜空间扩散与 CLIP 的练习导航，实操 PDF 及样卷复习指南。 |
+从概率基础进入自回归、GAN、VAE、扩散和多模态智能体。第 08 与 09 讲合为一章，另附专题子章节。
 
-**公开作品：QLoRA 论文讲解**。用动画解释低秩适配与 4-bit 量化。[观看讲解](https://yqia03.github.io/qlora-paper-presentation/) · [GitHub 仓库](https://github.com/yqia03/qlora-paper-presentation)
+[Assignment brief · 作业题面](Assignment/01/assignment-01-brief.pdf) · [Sample paper · 样卷 PDF](Review/Final/sample-exam.pdf) · [QLoRA presentation repository · 展示仓库](https://github.com/yqia03/qlora-paper-presentation)
 
-可直接打开仓库根目录的 `index.html` 离线阅读。课程和章节目录、跨讲搜索、主题和阅读进度均可在本地使用。样卷用于熟悉题型，当前考试要求请查阅课程公告。
+## Find a resource · 快速查找
 
-公开版含原创讲解、论文链接与 [获准分享的课件 PDF](https://yqia03.github.io/Topics-in-Generative-AI-learning-notes-and-files-CityUHK-cs5494/#course-materials)。未分发课堂转录、私有 Notebook 链接或学生提交。见 [第三方资料说明](THIRD_PARTY_NOTICES.md)。
+| Folder · 目录 | Contents · 内容 |
+| --- | --- |
+| [Lecture · 讲次与课件](Lecture/) | Lectures 01–10, including 08–09 · 讲次与专题 |
+| [Tutorials · 练习与实验](Tutorials/) | KV cache, GAN, VAE, diffusion · 模型练习 |
+| [Assignment · 作业与题面](Assignment/) | Instructions and checklist · 题面与自查 |
+| [Project · 项目与案例](Project/) | Experiment and paper talk · 期末实验与展示 |
+| [Review · 复习与自测](Review/) | Sample paper and study guide · 样卷与导读 |
+| [References · 资料与出处](References/) | Lecture sources and permissions · 来源与许可 |
 
-```sh
-python3 scripts/check_site.py .
-python3 scripts/stage_site.py /tmp/cs5494-handbook
-```
+## Lectures · 逐讲阅读
 
-`scripts/assemble.py --course <课程材料目录>` 可从本地学习教材重新生成，最后须复查权利范围和隐私信息。GitHub Pages 每次构建只同步网页、已筛选的讲次、作业、项目、实操目录与站点资源。
+| No. | Online notes · 在线笔记 | Files · 资料 |
+| --- | --- | --- |
+| 01 | [Perception and Generation · 感知与生成](https://yqia03.github.io/Topics-in-Generative-AI-CS5494-CityUHK/Lecture/01/index.html) | [Open · 打开](Lecture/01/) |
+| 02 | [Probability Distributions · 概率分布基础](https://yqia03.github.io/Topics-in-Generative-AI-CS5494-CityUHK/Lecture/02/index.html) | [Open · 打开](Lecture/02/) |
+| 03 | [Autoregressive Models · 自回归模型](https://yqia03.github.io/Topics-in-Generative-AI-CS5494-CityUHK/Lecture/03/index.html) | [Open · 打开](Lecture/03/) |
+| 04 | [Large Language Model Foundations · 大语言模型基础](https://yqia03.github.io/Topics-in-Generative-AI-CS5494-CityUHK/Lecture/04/index.html) | [Open · 打开](Lecture/04/) |
+| 05 | [Generative Adversarial Networks · 生成对抗网络](https://yqia03.github.io/Topics-in-Generative-AI-CS5494-CityUHK/Lecture/05/index.html) | [Open · 打开](Lecture/05/) |
+| 06 | [Variational Autoencoders · 变分自编码器](https://yqia03.github.io/Topics-in-Generative-AI-CS5494-CityUHK/Lecture/06/index.html) | [Open · 打开](Lecture/06/) |
+| 07 | [Diffusion Models · 扩散模型](https://yqia03.github.io/Topics-in-Generative-AI-CS5494-CityUHK/Lecture/07/index.html) | [Open · 打开](Lecture/07/) |
+| 08-09 | [3D Vision and AI Agents · 三维视觉与智能体](https://yqia03.github.io/Topics-in-Generative-AI-CS5494-CityUHK/Lecture/08-09/index.html) | [Open · 打开](Lecture/08-09/) |
+| 10 | [Large Foundation Models: VLM & VLA · 大型基础模型](https://yqia03.github.io/Topics-in-Generative-AI-CS5494-CityUHK/Lecture/10/index.html) | [Open · 打开](Lecture/10/) |
 
-## 学习平台与维护
+## Practice · 互动与离线使用
 
-[课程总览](https://yqia03.github.io/CityUHK-MScAI-Coursework/zh.html) · [共享模板仓库](https://github.com/yqia03/CityUHK-MScAI-Coursework)
+[Explore 4-bit adapters · 理解量化与低秩适配](https://yqia03.github.io/Topics-in-Generative-AI-CS5494-CityUHK/visual/index.html)　·　[Download repository · 下载仓库 ZIP](https://github.com/yqia03/Topics-in-Generative-AI-CS5494-CityUHK/archive/refs/heads/main.zip)
 
-日常排版可运行 `python3 -B scripts/unify_ui.py`。发布前继续检查 `materials.json` 及已有脱敏规则。合并讲与各子章节共用原来的访问路径。公共模板与课程元数据的同步方法见总览仓库的 `platform/README.md`。
+Open `index.html` from the extracted repository. Course search and local chapter links work offline. The separate paper talk needs a connection.
+
+解压后打开根目录 `index.html`。讲次跳转和课程搜索支持离线使用，独立的论文讲解站需要联网。
+
+## Sources · 资料说明
+
+Unofficial study notes by a fellow student. Follow current Canvas instructions and complete your own work. Original materials retain their authors’ terms.
+
+个人学习笔记，供同学查阅。课程要求以当期 Canvas 为准，请独立完成作业。原始材料的权利归相应作者。
+
+[Code license · 代码许可](LICENSE) · [Credits · 来源与许可](THIRD_PARTY_NOTICES.md) · [Maintenance · 维护说明](References/maintenance.md) · [MScAI portfolio · 作品集](https://yqia03.github.io/CityUHK-MScAI-Coursework/)
